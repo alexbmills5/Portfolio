@@ -267,6 +267,7 @@ a.primary-link:hover {
 .system-visual {
   --panel-padding: clamp(0.75rem, 1.55vw, 1.25rem);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   padding: var(--panel-padding);
   background: var(--surface);
@@ -299,6 +300,7 @@ a.primary-link:hover {
 .motion-toggle {
   display: grid;
   place-items: center;
+  flex-shrink: 0;
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid var(--line);
@@ -315,6 +317,7 @@ a.primary-link:hover {
 .canvas-wrap {
   position: relative;
   isolation: isolate;
+  width: 100%;
   aspect-ratio: 1.47;
   margin-block: 0.75rem;
   border: 1px solid var(--line);
@@ -419,6 +422,7 @@ a.primary-link:hover {
   margin-top: 0.8rem;
   color: var(--quiet);
   font: 400 0.73rem/1.55 var(--font-mono), monospace;
+  overflow-wrap: anywhere;
 }
 
 .system-caption > span {
@@ -904,10 +908,6 @@ h2 {
 .contact-section,
 .timeline {
   border-top: 1px solid var(--line);
-}
-
-.timeline {
-  border-bottom: 1px solid var(--line);
 }
 
 .experience-row {
