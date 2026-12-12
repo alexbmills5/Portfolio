@@ -16,7 +16,7 @@ import { SystemVisual } from "./system-visual";
 const experience = [
   {
     company: "Geographic Solutions",
-    role: "Programmer / Analyst III",
+    role: "Senior Software Engineer",
     date: "Jan 2025 — Present",
     location: "Palm Harbor, FL",
     description:
