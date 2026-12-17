@@ -7,8 +7,6 @@ import {
   PiCheck,
   PiDownloadSimple,
   PiGithubLogo,
-  PiPlus,
-  PiMinus,
 } from "react-icons/pi";
 import { SendEmail } from "./server-actions";
 import { SystemVisual } from "./system-visual";
@@ -65,8 +63,11 @@ const work = [
     description:
       "Applications behind workforce development and unemployment insurance. I develop features, streamline data processing, and improve the experience for the people who depend on these systems.",
     tags: ["Application development", "Data workflows", "User experience"],
-    details:
-      "My work includes maintaining applications for state and federal clients, defining project scope with cross-functional teams, and implementing features that improve operational efficiency and minimize downtime.",
+    contributions: [
+      "Maintain workforce applications for state and federal clients.",
+      "Define project scope with cross-functional teams.",
+      "Implement features to improve operational efficiency and minimize downtime.",
+    ],
     kind: "workforce",
   },
   {
@@ -77,8 +78,11 @@ const work = [
     description:
       "A web application designed around caretakers: complete visit forms and securely access health data offline. React interfaces, Node.js features, and REST APIs connect the experience from front to back.",
     tags: ["React", "Node.js", "REST APIs"],
-    details:
-      "I designed the caretaker web application, developed product features, and built APIs connecting front-end screens to back-end services and databases. Code reviews with other engineers helped keep the software maintainable.",
+    contributions: [
+      "Designed the caretaker web application and developed product features.",
+      "Built APIs connecting front-end screens to back-end services and databases.",
+      "Reviewed code with other engineers to keep the software maintainable.",
+    ],
     kind: "healthcare",
   },
   {
@@ -89,8 +93,11 @@ const work = [
     description:
       "Collaborative VR/AR training solutions that bring learning into a shared environment. Alongside immersive development, I built APIs and integrated services across full stack applications.",
     tags: ["VR / AR", "Collaboration", "Service integration"],
-    details:
-      "At DigitalCM, I developed collaborative VR/AR training solutions, built web and backend features for Alita Systems client platforms, and reviewed and fixed defects in software releases.",
+    contributions: [
+      "Developed collaborative VR/AR training solutions.",
+      "Built web and back-end features for Alita Systems client platforms.",
+      "Reviewed software releases and fixed defects.",
+    ],
     kind: "immersive",
   },
 ];
@@ -224,7 +231,6 @@ type FormStatus = "idle" | "sending" | "sent" | "error";
 
 export default function Page() {
   const [activeSection, setActiveSection] = useState("");
-  const [openWork, setOpenWork] = useState<string | null>(null);
   const [senderName, setSenderName] = useState("");
   const [senderEmail, setSenderEmail] = useState("");
   const [senderMessage, setSenderMessage] = useState("");
@@ -373,46 +379,28 @@ export default function Page() {
                 key={project.number}
                 aria-labelledby={`project-${project.number}`}
               >
-                <ProjectVisual kind={project.kind} />
                 <div className="project-copy">
                   <h3 id={`project-${project.number}`}>{project.title}</h3>
-                  <p className="project-type">{project.type}</p>
+                  <div className="project-meta">
+                    <p className="project-type">{project.type}</p>
+                    <p className="project-company">{project.company}</p>
+                  </div>
                   <p className="project-description">{project.description}</p>
+                  <div className="project-contributions">
+                    <h4>My contributions</h4>
+                    <ul>
+                      {project.contributions.map((contribution) => (
+                        <li key={contribution}>{contribution}</li>
+                      ))}
+                    </ul>
+                  </div>
                   <div className="tag-list">
                     {project.tags.map((tag) => (
                       <span key={tag}>{tag}</span>
                     ))}
                   </div>
-                  <div className="project-footer">
-                    <span>{project.company}</span>
-                    <button
-                      type="button"
-                      aria-expanded={openWork === project.number}
-                      aria-controls={`work-details-${project.number}`}
-                      onClick={() =>
-                        setOpenWork(
-                          openWork === project.number ? null : project.number,
-                        )
-                      }
-                    >
-                      {openWork === project.number
-                        ? "Less detail"
-                        : "My contribution"}
-                      {openWork === project.number ? (
-                        <PiMinus aria-hidden="true" />
-                      ) : (
-                        <PiPlus aria-hidden="true" />
-                      )}
-                    </button>
-                  </div>
-                  <div
-                    className="project-details"
-                    id={`work-details-${project.number}`}
-                    hidden={openWork !== project.number}
-                  >
-                    <p>{project.details}</p>
-                  </div>
                 </div>
+                <ProjectVisual kind={project.kind} />
               </article>
             ))}
           </div>
